@@ -33,3 +33,45 @@ export function getWeatherDescription(code) {
 
     return weatherCodes[code] ?? "Estado del clima desconocido";
 }
+
+export function getSearchHistory(){
+    try {
+      const history = localStorage.getItem("weather-history");
+
+        return history ? JSON.parse(history) : [];
+
+    } catch (error) {
+        console.error("Error al recuperar el historial:", error);
+        return [];
+    }
+}
+
+export function saveSearchHistory(city) {
+    try {
+        let history = getSearchHistory();
+
+        history = history.filter(item => item.id !== city.id);
+
+        history.unshift(city);
+
+        history = history.slice(0, 5);
+
+        localStorage.setItem("weather-history", JSON.stringify(history));
+
+    } catch (error) {
+        console.error("Error al guardar el historial:", error);
+    }
+}
+
+export function removeSearchHistory(cityId) {
+    try {
+        let history = getSearchHistory();
+
+        history = history.filter(city => city.id !== cityId);
+
+        localStorage.setItem("weather-history", JSON.stringify(history));
+
+    } catch (error) {
+        console.error("Error al eliminar del historial:", error);
+    }
+}

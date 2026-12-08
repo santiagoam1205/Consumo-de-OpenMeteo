@@ -2,15 +2,20 @@ import { searchCities } from "./api/geocoding.js";
 import { renderCityResults } from "./ui/ui.js";
 import { getCityWeather } from "./services/services.js";
 import { renderWeather } from "./ui/ui.js";
+import { saveSearchHistory } from "./utils/utils.js";
+import { getSearchHistory } from "./utils/utils.js";
+import { renderSearchHistory } from "./ui/ui.js";
 
 
 const searchForm = document.querySelector("#search-form");
 const cityInput = document.querySelector("#city-input");
+const historyContainer = document.querySelector("#history-container");
 const searchButton = document.querySelector("#search-button");
 const statusElement = document.querySelector("#status");
 const cityResults = document.querySelector("#city-results");
 
 let cities = [];
+renderSearchHistory(getSearchHistory());
 
 searchForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -61,7 +66,10 @@ cityResults.addEventListener("click", async (event) => {
 
         const result = await getCityWeather(selectedCity);
 
-        renderWeather(result.city, result.weather.current);
+         saveSearchHistory(selectedCity);
+         renderSearchHistory(getSearchHistory());
+
+         renderWeather(result.city, result.weather.current);
 
         statusElement.textContent = "";
 
@@ -69,4 +77,32 @@ cityResults.addEventListener("click", async (event) => {
         statusElement.textContent = "No fue posible obtener el clima.";
         console.error(error);
     }
+});
+
+historyContainer.addEventListener("click", async (event) => {
+    const selectButton = event.target.closest(".history-select");
+
+    if (!selectButton) return;
+
+    const cityId = Number(selectButton.dataset.id);
+
+    const selectedCity = getSearchHistory().find(
+        city => city.id === cityId
+    );
+
+    if (!selectedCity) return;
+
+    try {
+    statusElement.textContent = "Cargando información del clima...";
+
+    const result = await getCityWeather(selectedCity);
+
+    renderWeather(result.city, result.weather.current);
+
+    statusElement.textContent = "";
+   } catch (error) {
+    statusElement.textContent = "No fue posible obtener el clima.";
+    console.error(error);
+   }
+
 });

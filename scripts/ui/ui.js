@@ -46,3 +46,32 @@ export function  renderCityResults(cities) {
         resultsContainer.appendChild(button);
     });
 }
+
+export function renderSearchHistory(history) {
+    const historyContainer = document.querySelector("#history-container");
+
+    historyContainer.innerHTML = "";
+
+    history.forEach(city => {
+        const historyItem = document.createElement("div");
+        historyItem.classList.add("history-item");
+
+        const cityName = document.createElement("span");
+
+        cityName.textContent = `${city.name}, ${city.country}`;
+
+        const selectButton = document.createElement("button");
+        selectButton.textContent = "Consultar";
+        selectButton.classList.add("history-select");
+        selectButton.dataset.id = city.id;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Eliminar";
+        deleteButton.classList.add("history-delete");
+        deleteButton.dataset.id = city.id;
+
+        historyItem.append(cityName, selectButton, deleteButton);
+
+        historyContainer.appendChild(historyItem);
+    });
+}
