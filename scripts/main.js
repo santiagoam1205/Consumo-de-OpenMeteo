@@ -1,59 +1,44 @@
-import {GEOCODING_URL,WEATHER_URL} from "./config.js"
-import {searchCities} from "./api/geocoding.js";
-import { getCurrentWeather } from "./api/weather.js";
-import { getCityWeather } from "./services/services.js";
-import { weatherContainer } from "./ui/ui.js";
-import { renderWeather } from "./ui/ui.js";
+import { searchCities } from "./api/geocoding.js";
+import { renderCityResults } from "./ui/ui.js";
 
-async function testSearch() {
+
+const searchForm = document.querySelector("#search-form");
+const cityInput = document.querySelector("#city-input");
+const searchButton = document.querySelector("#search-button");
+const statusElement = document.querySelector("#status");
+
+let cities = [];
+
+searchForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const cityName = cityInput.value.trim();
+
+    if (cityName.length < 2) {
+        statusElement.textContent = "Escribe al menos 2 caracteres.";
+        return;
+    }
+
     try {
-        const cities = await searchCities("Armenia");
+        searchButton.disabled = true;
+        statusElement.textContent = "Buscando ciudad...";
 
-        console.log("Ciudades encontradas:", cities);
+        cities = await searchCities(cityName);
+
+        if (cities.length === 0) {
+            statusElement.textContent = "No se encontraron ciudades.";
+            renderCityResults([]);
+            return;
+        }
+
+        statusElement.textContent = "Selecciona una ciudad:";
+        renderCityResults(cities);
 
     } catch (error) {
-        console.error("Error:", error.message);
+        statusElement.textContent = "No fue posible buscar la ciudad.";
+        console.error(error);
+
+    } finally {
+        searchButton.disabled = false;
     }
-}
-
-testSearch();
-
-async function testWeather() {
-    try {
-        const weather = await getCurrentWeather(4.5339, -75.6811);
-
-        console.log("Clima actual:", weather.current);
-
-    } catch (error) {
-        console.error("Error al consultar el clima:", error.message);
-    }
-}
-
-testWeather();
-
-async function testCityWeather() {
-    try {
-        const cities = await searchCities("Armenia");
-
-        const selectedCity = cities[0];
-
-        const result = await getCityWeather(selectedCity);
-
-        console.log("Resultado completo:", result);
-
-        renderWeather(result.city, result.weather.current);
-
-    } catch (error) {
-        console.error("Error:", error.message);
-    }
-}
-
-testCityWeather();
-
-console.log("Elemento recibido desde ui.js:", weatherContainer);
-
-console.log("Dashboard de Clima iniciado correctamente");
-
-console.log("API de geocodificación:", GEOCODING_URL);
-console.log("API del clima:", WEATHER_URL);
-
+});

@@ -27,3 +27,22 @@ export function renderWeather (city, weather){
         } m</p>
     `;
 }
+
+export function  renderCityResults(cities) {
+
+    const resultsContainer = document.querySelector("#city-results");
+
+    resultsContainer.innerHTML = "";
+
+    cities.forEach((city, index) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.classList.add("city-option");
+        button.dataset.index = index;
+
+        button.textContent = `${city.name}, ${city.admin1 ?? "Región no disponible"}, ${city.country}`;
+
+        resultsContainer.appendChild(button);
+    });
+}
