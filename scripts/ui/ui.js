@@ -1,3 +1,5 @@
+import { getWeatherDescription } from "../utils/utils.js";
+
 export const weatherContainer = document.querySelector("#weather-container");
 
 export function renderWeather (city, weather){
@@ -10,7 +12,7 @@ export function renderWeather (city, weather){
 
         <p>Viento: ${weather.wind_speed_10m} km/h</p>
 
-        <p>Código del clima: ${weather.weather_code}</p>
+        <p>${getWeatherDescription(weather.weather_code)}</p>
 
         <p>Hora de medición: ${weather.time}</p>
 
