@@ -1,11 +1,14 @@
 import { searchCities } from "./api/geocoding.js";
 import { renderCityResults } from "./ui/ui.js";
+import { getCityWeather } from "./services/services.js";
+import { renderWeather } from "./ui/ui.js";
 
 
 const searchForm = document.querySelector("#search-form");
 const cityInput = document.querySelector("#city-input");
 const searchButton = document.querySelector("#search-button");
 const statusElement = document.querySelector("#status");
+const cityResults = document.querySelector("#city-results");
 
 let cities = [];
 
@@ -40,5 +43,30 @@ searchForm.addEventListener("submit", async (event) => {
 
     } finally {
         searchButton.disabled = false;
+    }
+});
+
+cityResults.addEventListener("click", async (event) => {
+
+    const selectedButton = event.target.closest(".city-option");
+
+    if (!selectedButton) return;
+
+    const index = Number(selectedButton.dataset.index);
+
+    const selectedCity = cities[index];
+
+    try {
+        statusElement.textContent = "Cargando información del clima...";
+
+        const result = await getCityWeather(selectedCity);
+
+        renderWeather(result.city, result.weather.current);
+
+        statusElement.textContent = "";
+
+    } catch (error) {
+        statusElement.textContent = "No fue posible obtener el clima.";
+        console.error(error);
     }
 });
