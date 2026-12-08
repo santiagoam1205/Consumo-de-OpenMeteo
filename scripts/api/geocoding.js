@@ -1,6 +1,6 @@
 import {GEOCODING_URL} from "../config.js";
 
-export async function seacrhCities(cityname) {
+export async function searchCities(cityname) {
 
     const parameters = new URLSearchParams({
 
@@ -10,7 +10,7 @@ export async function seacrhCities(cityname) {
         format: "json"
     });
 
-    const response = await fetch('${GEOCODING_URL}?${parameters}');
+    const response = await fetch(`${GEOCODING_URL}?${parameters}`);
 
     if (!response.ok) {
         throw new Error("No fue posible buscar la ciudad");
