@@ -17,17 +17,41 @@ const cityResults = document.querySelector("#city-results");
 
 let cities = [];
 let temperatureUnit = getTemperatureUnit();
+let selectedCity = null;
+
+async function changeTemperatureUnit(unit) {
+    temperatureUnit = unit;
+    saveTemperatureUnit(temperatureUnit);
+
+    if (!selectedCity) {
+        return;
+    }
+
+    try {
+        statusElement.textContent = "Actualizando temperatura...";
+
+        const result = await getCityWeather(selectedCity, temperatureUnit);
+
+        renderWeather(
+            result.city,
+            result.weather.current,
+            temperatureUnit
+        );
+
+        statusElement.textContent = "";
+
+    } catch (error) {
+        statusElement.textContent = "No fue posible actualizar la temperatura.";
+        console.error(error);
+    }
+}
 
 celsiusButton.addEventListener("click", () => {
-    temperatureUnit = "celsius";
-
-    saveTemperatureUnit(temperatureUnit);
+    changeTemperatureUnit("celsius");
 });
 
 fahrenheitButton.addEventListener("click", () => {
-    temperatureUnit = "fahrenheit";
-
-    saveTemperatureUnit(temperatureUnit);
+    changeTemperatureUnit("fahrenheit");
 });
 renderSearchHistory(getSearchHistory());
 
@@ -73,7 +97,7 @@ cityResults.addEventListener("click", async (event) => {
 
     const index = Number(selectedButton.dataset.index);
 
-    const selectedCity = cities[index];
+    selectedCity = cities[index];
 
     try {
         statusElement.textContent = "Cargando información del clima...";
@@ -111,9 +135,9 @@ historyContainer.addEventListener("click", async (event) => {
 
  const cityId = Number(selectButton.dataset.id);
 
- const selectedCity = getSearchHistory().find(
-    city => city.id === cityId
-);
+  selectedCity = getSearchHistory().find(
+     city => city.id === cityId
+  );
 
  if (!selectedCity) return;
 
