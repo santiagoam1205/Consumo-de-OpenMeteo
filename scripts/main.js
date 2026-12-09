@@ -5,6 +5,7 @@ import { renderWeather } from "./ui/ui.js";
 import { saveSearchHistory } from "./utils/utils.js";
 import { getSearchHistory } from "./utils/utils.js";
 import { renderSearchHistory } from "./ui/ui.js";
+import { removeSearchHistory } from "./utils/utils.js";
 
 
 const searchForm = document.querySelector("#search-form");
@@ -81,16 +82,27 @@ cityResults.addEventListener("click", async (event) => {
 
 historyContainer.addEventListener("click", async (event) => {
     const selectButton = event.target.closest(".history-select");
+    const deleteButton = event.target.closest(".history-delete");
 
-    if (!selectButton) return;
+    if (deleteButton) {
+    const cityId = Number(deleteButton.dataset.id);
 
-    const cityId = Number(selectButton.dataset.id);
+    removeSearchHistory(cityId);
 
-    const selectedCity = getSearchHistory().find(
-        city => city.id === cityId
-    );
+    renderSearchHistory(getSearchHistory());
 
-    if (!selectedCity) return;
+    return;
+ }
+
+ if (!selectButton) return;
+
+ const cityId = Number(selectButton.dataset.id);
+
+ const selectedCity = getSearchHistory().find(
+    city => city.id === cityId
+);
+
+ if (!selectedCity) return;
 
     try {
     statusElement.textContent = "Cargando información del clima...";
