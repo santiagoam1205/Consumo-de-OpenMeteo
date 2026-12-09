@@ -122,6 +122,9 @@ historyContainer.addEventListener("click", async (event) => {
 
     const result = await getCityWeather(selectedCity, temperatureUnit);
 
+    saveSearchHistory(selectedCity);
+    renderSearchHistory(getSearchHistory());
+
     renderWeather(result.city, result.weather.current, temperatureUnit);
 
     statusElement.textContent = "";

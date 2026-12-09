@@ -38,7 +38,9 @@ export function getSearchHistory(){
     try {
       const history = localStorage.getItem("weather-history");
 
-        return history ? JSON.parse(history) : [];
+        const parsedHistory = history ? JSON.parse(history) : [];
+
+        return Array.isArray(parsedHistory) ? parsedHistory : [];
 
     } catch (error) {
         console.error("Error al recuperar el historial:", error);
@@ -77,10 +79,26 @@ export function removeSearchHistory(cityId) {
 }
 
 export function getTemperatureUnit() {
-    return localStorage.getItem("temperature-unit") || "celsius";
+    const unit = localStorage.getItem("temperature-unit");
+
+    if (unit === "fahrenheit") {
+        return "fahrenheit";
+    }
+
+    localStorage.setItem("temperature-unit", "celsius");
+
+    return "celsius";
 }
 
 export function saveTemperatureUnit(unit) {
-    localStorage.setItem("temperature-unit", unit);
+    try {
+        if (unit !== "celsius" && unit !== "fahrenheit") {
+            throw new Error("Unidad de temperatura no válida");
+        }
+
+        localStorage.setItem("temperature-unit", unit);
+    } catch (error) {
+        console.error("Error al guardar la unidad de temperatura:", error);
+    }
 }
 
