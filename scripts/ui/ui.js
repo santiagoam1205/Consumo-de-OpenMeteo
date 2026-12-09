@@ -2,13 +2,13 @@ import { getWeatherDescription } from "../utils/utils.js";
 
 export const weatherContainer = document.querySelector("#weather-container");
 
-export function renderWeather (city, weather){
+export function renderWeather(city, weather, temperatureUnit) {
 
    weatherContainer.innerHTML = `
         <h2>${city.name}</h2>
         <p>${city.admin1 ?? "Región no disponible"}, ${city.country}</p>
 
-        <h3>${weather.temperature_2m} °C</h3>
+        <h3>${weather.temperature_2m} °${temperatureUnit === "fahrenheit" ? "F" : "C"}</h3>
 
         <p>Viento: ${weather.wind_speed_10m} km/h</p>
 

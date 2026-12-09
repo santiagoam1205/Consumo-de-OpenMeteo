@@ -1,21 +1,34 @@
-import { searchCities } from "./api/geocoding.js";
-import { renderCityResults } from "./ui/ui.js";
+import { renderCityResults, renderWeather, renderSearchHistory, } from "./ui/ui.js";
+import { saveSearchHistory, removeSearchHistory, getSearchHistory, 
+    getTemperatureUnit, saveTemperatureUnit } from "./utils/utils.js";
 import { getCityWeather } from "./services/services.js";
-import { renderWeather } from "./ui/ui.js";
-import { saveSearchHistory } from "./utils/utils.js";
-import { getSearchHistory } from "./utils/utils.js";
-import { renderSearchHistory } from "./ui/ui.js";
-import { removeSearchHistory } from "./utils/utils.js";
+import { searchCities } from "./api/geocoding.js";
+
 
 
 const searchForm = document.querySelector("#search-form");
 const cityInput = document.querySelector("#city-input");
 const historyContainer = document.querySelector("#history-container");
 const searchButton = document.querySelector("#search-button");
+const celsiusButton = document.querySelector("#celsius-button");
+const fahrenheitButton = document.querySelector("#fahrenheit-button");
 const statusElement = document.querySelector("#status");
 const cityResults = document.querySelector("#city-results");
 
 let cities = [];
+let temperatureUnit = getTemperatureUnit();
+
+celsiusButton.addEventListener("click", () => {
+    temperatureUnit = "celsius";
+
+    saveTemperatureUnit(temperatureUnit);
+});
+
+fahrenheitButton.addEventListener("click", () => {
+    temperatureUnit = "fahrenheit";
+
+    saveTemperatureUnit(temperatureUnit);
+});
 renderSearchHistory(getSearchHistory());
 
 searchForm.addEventListener("submit", async (event) => {
@@ -65,12 +78,12 @@ cityResults.addEventListener("click", async (event) => {
     try {
         statusElement.textContent = "Cargando información del clima...";
 
-        const result = await getCityWeather(selectedCity);
+        const result = await getCityWeather(selectedCity, temperatureUnit);
 
          saveSearchHistory(selectedCity);
          renderSearchHistory(getSearchHistory());
 
-         renderWeather(result.city, result.weather.current);
+         renderWeather(result.city, result.weather.current, temperatureUnit);
 
         statusElement.textContent = "";
 
@@ -107,9 +120,9 @@ historyContainer.addEventListener("click", async (event) => {
     try {
     statusElement.textContent = "Cargando información del clima...";
 
-    const result = await getCityWeather(selectedCity);
+    const result = await getCityWeather(selectedCity, temperatureUnit);
 
-    renderWeather(result.city, result.weather.current);
+    renderWeather(result.city, result.weather.current, temperatureUnit);
 
     statusElement.textContent = "";
    } catch (error) {

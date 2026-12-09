@@ -75,3 +75,12 @@ export function removeSearchHistory(cityId) {
         console.error("Error al eliminar del historial:", error);
     }
 }
+
+export function getTemperatureUnit() {
+    return localStorage.getItem("temperature-unit") || "celsius";
+}
+
+export function saveTemperatureUnit(unit) {
+    localStorage.setItem("temperature-unit", unit);
+}
+

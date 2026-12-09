@@ -1,11 +1,12 @@
 import { WEATHER_URL } from "../config.js";
 
-export async function getCurrentWeather(latitude,longitude){
+export async function getCurrentWeather(latitude,longitude,temperatureUnit){
 
     const parameters = new URLSearchParams({
 
         latitude: latitude,
         longitude: longitude,
+        temperature_unit: temperatureUnit === "fahrenheit" ? "fahrenheit" : "celsius",
         current: "temperature_2m,wind_speed_10m,weather_code",
         timezone: "auto"
     });
@@ -17,6 +18,6 @@ export async function getCurrentWeather(latitude,longitude){
     }
 
     const data = await response.json();
-    
+
     return data 
 }
