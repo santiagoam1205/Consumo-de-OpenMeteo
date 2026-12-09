@@ -1,0 +1,331 @@
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef4fb;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* Encabezado */
+header {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: #ffffff;
+    padding: 25px 40px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Contenido principal */
+main {
+    max-width: 1200px;
+    width: 90%;
+    margin: 35px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Secciones generales */
+section {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.07);
+}
+
+section h2 {
+    color: #1e40af;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* Formulario de búsqueda */
+#search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#city-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#city-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+#search-form button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#search-form button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#search-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Botones de temperatura */
+#celsius-button,
+#fahrenheit-button {
+    background-color: #e0ecff !important;
+    color: #1d4ed8 !important;
+    border: 1px solid #bfdbfe !important;
+    min-width: 55px;
+}
+
+#celsius-button:hover,
+#fahrenheit-button:hover {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* Resultados de búsqueda */
+#city-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.city-option {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    color: #334155;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.city-option:hover {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+}
+
+/* Tarjeta principal del clima */
+#weather-container {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    min-height: 180px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+}
+
+#weather-container h2 {
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+#weather-container h3 {
+    color: #ffffff;
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+#weather-container p {
+    color: #eaf2ff;
+    font-size: 15px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* Historial de búsquedas */
+#history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: background-color 0.3s;
+}
+
+.history-item:hover {
+    background-color: #eff6ff;
+}
+
+.history-item span {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.history-item button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.history-select {
+    background-color: #2563eb;
+    color: white;
+}
+
+.history-select:hover {
+    background-color: #1d4ed8;
+}
+
+.history-delete {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.history-delete:hover {
+    background-color: #fecaca;
+}
+
+/* Mensajes de estado */
+#status {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2563eb;
+    line-height: 1.5;
+}
+
+/* Animación de carga */
+#status:not(:empty) {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptación para tablets */
+@media (max-width: 992px) {
+    main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    #weather-container h3 {
+        font-size: 42px;
+    }
+}
+
+/* Adaptación para móviles */
+@media (max-width: 768px) {
+    header {
+        padding: 22px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+        gap: 18px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    section h2 {
+        font-size: 19px;
+    }
+
+    #search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #city-input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #search-form button {
+        width: 100%;
+    }
+
+    #weather-container {
+        padding: 22px;
+    }
+
+    #weather-container h2 {
+        font-size: 23px;
+    }
+
+    #weather-container h3 {
+        font-size: 40px;
+    }
+
+    .history-item {
+        flex-wrap: wrap;
+    }
+
+    .history-item span {
+        flex-basis: 100%;
+    }
+
+    .history-item button {
+        flex: 1;
+    }
+}
